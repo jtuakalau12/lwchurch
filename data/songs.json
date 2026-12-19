@@ -1,0 +1,83 @@
+{
+  "note": "Public-domain hymns for the first service. Add church songs in the operator editor; those stay in this browser.",
+  "songs": [
+    {
+      "id": "amazing-grace",
+      "title": "Amazing Grace",
+      "language": "en",
+      "copyright": "Public domain",
+      "sections": [
+        {
+          "label": "Verse 1",
+          "lines": [
+            "Amazing grace! How sweet the sound",
+            "That saved a wretch like me!",
+            "I once was lost, but now am found;",
+            "Was blind, but now I see."
+          ]
+        },
+        {
+          "label": "Verse 2",
+          "lines": [
+            "'Twas grace that taught my heart to fear,",
+            "And grace my fears relieved;",
+            "How precious did that grace appear",
+            "The hour I first believed."
+          ]
+        },
+        {
+          "label": "Verse 3",
+          "lines": [
+            "Through many dangers, toils, and snares,",
+            "I have already come;",
+            "'Tis grace hath brought me safe thus far,",
+            "And grace will lead me home."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "holy-holy-holy",
+      "title": "Holy, Holy, Holy",
+      "language": "en",
+      "copyright": "Public domain",
+      "sections": [
+        {
+          "label": "Verse 1",
+          "lines": [
+            "Holy, holy, holy! Lord God Almighty!",
+            "Early in the morning our song shall rise to thee.",
+            "Holy, holy, holy! Merciful and mighty,",
+            "God in three persons, blessed Trinity!"
+          ]
+        },
+        {
+          "label": "Verse 2",
+          "lines": [
+            "Holy, holy, holy! All the saints adore thee,",
+            "Casting down their golden crowns around the glassy sea;",
+            "Cherubim and seraphim falling down before thee,",
+            "Who wert, and art, and evermore shalt be."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doxology",
+      "title": "Doxology",
+      "language": "en",
+      "copyright": "Public domain",
+      "sections": [
+        {
+          "label": "Doxology",
+          "lines": [
+            "Praise God, from whom all blessings flow;",
+            "Praise him, all creatures here below;",
+            "Praise him above, ye heavenly host;",
+            "Praise Father, Son, and Holy Ghost. Amen."
+          ]
+        }
+      ]
+    }
+  ]
+}
