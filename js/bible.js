@@ -98,12 +98,78 @@ export function passageSlides(bible, raw) {
   };
 }
 
-export function splitVerse(text, maxLength = 170) {
+export function splitVerse(text, maxLength = 280) {
   const value = String(text || "").trim();
   if (value.length <= maxLength) {
     return [value];
   }
-  const words = value.split(/\s+/);
+
+  const clauses = value.split(/(?<=[;:.!?])\s+/).filter(Boolean);
+  const chunks = [];
+  let current = "";
+
+  const pushCurrent = () => {
+    if (current) {
+      chunks.push(current);
+      current = "";
+    }
+  };
+
+  for (const clause of clauses) {
+    if (clause.length > maxLength) {
+      pushCurrent();
+      chunks.push(...splitLongClause(clause, maxLength));
+      continue;
+    }
+    const next = current ? `${current} ${clause}` : clause;
+    if (next.length > maxLength && current) {
+      chunks.push(current);
+      current = clause;
+    } else {
+      current = next;
+    }
+  }
+  pushCurrent();
+
+  if (chunks.length > 1 && chunks[chunks.length - 1].length < 28) {
+    const last = chunks.pop();
+    chunks[chunks.length - 1] = `${chunks[chunks.length - 1]} ${last}`;
+  }
+  return chunks;
+}
+
+function splitLongClause(text, maxLength) {
+  const parts = text.split(/(?<=,)\s+/).filter(Boolean);
+  if (parts.length === 1) {
+    return splitByWords(text, maxLength);
+  }
+  const chunks = [];
+  let current = "";
+  for (const part of parts) {
+    if (part.length > maxLength) {
+      if (current) {
+        chunks.push(current);
+        current = "";
+      }
+      chunks.push(...splitByWords(part, maxLength));
+      continue;
+    }
+    const next = current ? `${current} ${part}` : part;
+    if (next.length > maxLength && current) {
+      chunks.push(current);
+      current = part;
+    } else {
+      current = next;
+    }
+  }
+  if (current) {
+    chunks.push(current);
+  }
+  return chunks;
+}
+
+function splitByWords(text, maxLength) {
+  const words = text.split(/\s+/);
   const chunks = [];
   let current = "";
   for (const word of words) {
