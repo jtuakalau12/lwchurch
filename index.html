@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Living Water Church live song and Bible presentation operator."
+    >
+    <title>Living Water Presentation</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/app.css">
+    <script type="module" src="js/operator.js"></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <img src="assets/logo.webp" alt="Living Water Church">
+        <div>
+          <h1>Living Water Presentation</h1>
+          <p>Songs and Tohi Tapu for the live screen</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn primary" id="open-projector" type="button">Open projector</button>
+        <button class="btn" id="show-logo" type="button">Logo</button>
+        <button class="btn" id="show-blank" type="button">Blank</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Service order</h2>
+          <button class="btn ghost" id="clear-service" type="button">Clear</button>
+        </div>
+        <div class="panel-body">
+          <ol class="list" id="service-list"></ol>
+          <p class="help">Add a song or passage from the library. Arrow keys move through the live slides.</p>
+        </div>
+      </section>
+
+      <section class="panel stage">
+        <div>
+          <p class="muted" id="live-label">Projector is showing the logo</p>
+          <div class="preview" id="preview"></div>
+        </div>
+        <div>
+          <p class="muted">Next slide</p>
+          <div class="next-preview" id="next-preview"></div>
+        </div>
+        <div class="controls">
+          <button class="btn" id="prev-slide" type="button">Previous</button>
+          <button class="btn primary" id="next-slide" type="button">Next</button>
+          <button class="btn" id="show-live" type="button">Show live</button>
+          <button class="btn" id="show-black" type="button">Black</button>
+        </div>
+        <p class="help">Keys: Space or Right = next, Left = previous, B = blank, L = logo, K = black.</p>
+      </section>
+
+      <section class="panel">
+        <div class="tabs" role="tablist">
+          <button class="is-active" data-tab="songs" type="button">Songs</button>
+          <button data-tab="bible" type="button">Bible</button>
+          <button data-tab="edit" type="button">Edit song</button>
+        </div>
+
+        <div class="panel-body" id="tab-songs">
+          <label>
+            Search songs
+            <input id="song-search" type="search" placeholder="Amazing Grace">
+          </label>
+          <ul class="list" id="song-list"></ul>
+        </div>
+
+        <div class="panel-body" id="tab-bible" hidden>
+          <label>
+            Reference
+            <input id="bible-ref" type="text" placeholder="John 3:16 or Sione 3.16">
+          </label>
+          <div class="header-actions">
+            <button class="btn primary" id="add-passage" type="button">Add passage</button>
+            <button class="btn" id="preview-passage" type="button">Preview</button>
+          </div>
+          <p class="status" id="bible-status"></p>
+          <ul class="list" id="book-list"></ul>
+          <p class="help">Tongan Revised West Version, public domain. Search by English or Tongan book name.</p>
+        </div>
+
+        <div class="panel-body" id="tab-edit" hidden>
+          <label>
+            Title
+            <input id="song-title" type="text" placeholder="Song title">
+          </label>
+          <label>
+            Language
+            <select id="song-language">
+              <option value="en">English</option>
+              <option value="to">Tongan</option>
+            </select>
+          </label>
+          <label>
+            Lyrics
+            <textarea id="song-body" placeholder="Verse 1&#10;First line&#10;Second line&#10;&#10;Chorus&#10;Chorus line"></textarea>
+          </label>
+          <div class="header-actions">
+            <button class="btn primary" id="save-song" type="button">Save song</button>
+            <button class="btn danger" id="delete-song" type="button">Delete custom song</button>
+          </div>
+          <p class="status" id="song-status"></p>
+          <p class="help">Separate sections with a blank line. A first line such as Verse 1 or Chorus becomes the section label. Saved songs stay in this browser.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
