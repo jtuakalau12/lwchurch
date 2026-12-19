@@ -11,6 +11,8 @@ const sync = createSync("projector");
 function render(state) {
   const live = state || IDLE_STATE;
   screen.className = `screen ${live.mode || "logo"}`;
+  const textLength = (live.lines || []).join(" ").length;
+  screen.dataset.size = textLength > 260 ? "long" : textLength > 140 ? "medium" : "short";
   const showLogo = live.mode === "logo";
   logo.hidden = !showLogo;
   kicker.textContent = live.kicker || "";

@@ -99,7 +99,7 @@ button {
 
 .layout {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) minmax(280px, 340px);
   gap: 1rem;
   padding: 1rem;
   min-height: calc(100vh - 74px);
@@ -110,7 +110,9 @@ button {
   border: 1px solid var(--line);
   border-radius: 18px;
   box-shadow: var(--shadow);
+  min-width: 0;
   min-height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -165,9 +167,14 @@ button {
 
 .service-item {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.4rem;
   align-items: center;
+}
+
+.service-item > button {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .service-item small,

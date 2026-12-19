@@ -6,17 +6,21 @@ export function songSlides(song) {
       kind: "song",
       kicker: song.language === "to" ? "Hiva" : "Song",
       title: song.title,
-      lines: [song.title],
+      lines: [],
       footer: song.copyright || "",
     },
   ];
   for (const section of song.sections || []) {
     const lines = (section.lines || []).map((line) => line.trim()).filter(Boolean);
+    const sectionTitle =
+      section.label && section.label.toLowerCase() !== song.title.toLowerCase()
+        ? section.label
+        : "";
     for (let i = 0; i < lines.length; i += 2) {
       slides.push({
         kind: "song",
         kicker: song.title,
-        title: section.label || "",
+        title: sectionTitle,
         lines: lines.slice(i, i + 2),
         footer: "",
       });

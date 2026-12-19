@@ -81,7 +81,7 @@ function itemLabel(item) {
     return songById(item.songId)?.title || "Missing song";
   }
   const passage = bible ? passageSlides(bible, item.ref) : null;
-  return passage ? passage.label.english : item.ref;
+  return passage ? passage.label.tongan : item.ref;
 }
 
 function currentState() {
@@ -151,7 +151,7 @@ function renderPreview(target, state, large) {
     kicker.textContent = state.kicker;
     wrap.append(kicker);
   }
-  if (state.title && (large || state.kind !== "song")) {
+  if (state.title) {
     const heading = document.createElement("h2");
     heading.textContent = state.title;
     wrap.append(heading);
@@ -216,7 +216,12 @@ function renderService() {
     button.type = "button";
     button.textContent = itemLabel(item);
     const small = document.createElement("small");
-    small.textContent = item.type === "song" ? "Song" : item.ref;
+    small.textContent =
+      item.type === "song"
+        ? "Song"
+        : bible && passageSlides(bible, item.ref)
+          ? passageSlides(bible, item.ref).label.english
+          : item.ref;
     button.append(small);
     button.addEventListener("click", () => loadItem(index, 0));
     const actions = document.createElement("div");
@@ -270,7 +275,7 @@ function removeItem(index) {
 function addSong(songId) {
   service.push({ id: `item-${Date.now()}`, type: "song", songId });
   saveService();
-  loadItem(service.length - 1, 0);
+  renderService();
 }
 
 function addPassage(ref) {
@@ -282,7 +287,7 @@ function addPassage(ref) {
   els.bibleStatus.textContent = `${passage.label.tongan} · ${passage.slides.length} slides`;
   service.push({ id: `item-${Date.now()}`, type: "bible", ref: passage.label.english });
   saveService();
-  loadItem(service.length - 1, 0);
+  renderService();
 }
 
 function renderSongs() {
